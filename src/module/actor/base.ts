@@ -1091,6 +1091,8 @@ class ActorPF2e<TParent extends TokenDocumentPF2e | null = TokenDocumentPF2e | n
         outcome = null,
         final = false,
     }: ApplyDamageParams): Promise<this> {
+        if (typeof damage === "number" && Number.isNaN(damage)) return this;
+
         const { hitPoints, heldShield } = this;
         if (!hitPoints) return this;
 
