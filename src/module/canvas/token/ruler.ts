@@ -118,8 +118,12 @@ export class TokenRulerPF2e extends foundry.canvas.placeables.tokens.TokenRuler<
         const accruedCost = measurement.cost;
         const deltaDistance = measurement.backward?.distance ?? 0;
         context.cost.additional = {
-            total: Math.max(0, measurement.cost - measurement.distance),
-            delta: Math.max(0, waypoint.cost - deltaDistance),
+            total: Math.max(0, measurement.cost - measurement.distance)
+                .toNearest(0.01)
+                .toLocaleString(game.i18n.lang),
+            delta: Math.max(0, waypoint.cost - deltaDistance)
+                .toNearest(0.01)
+                .toLocaleString(game.i18n.lang),
         };
         if (accruedCost > 0 && (!waypoint.next || accruedCost % speed === 0)) {
             const actionsSpent = Math.ceil(accruedCost / speed);
@@ -186,6 +190,6 @@ interface WaypointRenderContextPF2e extends WaypointLabelRenderContext {
     cost: {
         total: string;
         units: string;
-        additional?: { total: number; delta: number };
+        additional?: { total: string; delta: string };
     };
 }
